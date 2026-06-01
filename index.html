@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gloria's Seafood</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:#07141d;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:#00bfff;
+top:-250px;
+right:-250px;
+filter:blur(180px);
+opacity:0.08;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:#ff7b00;
+bottom:-250px;
+left:-250px;
+filter:blur(180px);
+opacity:0.07;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(18px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:2.4rem;
+font-family:'Cinzel',serif;
+font-weight:800;
+}
+
+.logo span{
+color:#4ad7ff;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#4ad7ff;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:170px 7% 100px;
+gap:60px;
+}
+
+.hero-text h1{
+font-size:6rem;
+line-height:0.9;
+font-family:'Cinzel',serif;
+margin-bottom:25px;
+}
+
+.hero-text span{
+color:#4ad7ff;
+}
+
+.hero-text p{
+font-size:1.08rem;
+line-height:2;
+color:#d7d7d7;
+margin-bottom:40px;
+max-width:620px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.btn{
+padding:18px 38px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:0.4s;
+}
+
+.primary-btn{
+background:linear-gradient(135deg,#00c3ff,#0077ff);
+color:white;
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-6px);
+}
+
+.hero-image img{
+width:100%;
+max-width:620px;
+height:650px;
+object-fit:cover;
+border-radius:40px;
+box-shadow:0 25px 60px rgba(0,0,0,0.45);
+}
+
+/* SECTION */
+
+section{
+padding:110px 7%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:4.5rem;
+font-family:'Cinzel',serif;
+}
+
+.section-title span{
+color:#4ad7ff;
+}
+
+/* MENU */
+
+.menu-layout{
+display:flex;
+flex-direction:column;
+gap:90px;
+}
+
+.menu-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.menu-row.reverse{
+direction:rtl;
+}
+
+.menu-row.reverse .menu-content{
+direction:ltr;
+}
+
+.menu-image img{
+width:100%;
+height:520px;
+object-fit:cover;
+border-radius:35px;
+}
+
+.menu-content{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+padding:50px;
+border-radius:35px;
+backdrop-filter:blur(12px);
+}
+
+.menu-content h3{
+font-size:3rem;
+font-family:'Cinzel',serif;
+margin-bottom:30px;
+color:#4ad7ff;
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.menu-item:last-child{
+border:none;
+}
+
+.menu-item h4{
+font-size:1.15rem;
+margin-bottom:5px;
+}
+
+.menu-item p{
+font-size:0.92rem;
+color:#cfcfcf;
+}
+
+.price{
+background:#4ad7ff;
+color:black;
+padding:10px 18px;
+border-radius:40px;
+font-weight:700;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.gallery img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:30px;
+transition:0.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.04);
+}
+
+/* CONTACT */
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+background:rgba(255,255,255,0.05);
+padding:60px;
+border-radius:35px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.contact-box h2{
+font-size:4rem;
+font-family:'Cinzel',serif;
+margin-bottom:20px;
+}
+
+.contact-box span{
+color:#4ad7ff;
+}
+
+.contact-box p{
+line-height:2;
+margin-bottom:22px;
+}
+
+.call-btn{
+display:inline-block;
+padding:18px 40px;
+background:linear-gradient(135deg,#00c3ff,#ff7300);
+border-radius:50px;
+color:white;
+text-decoration:none;
+font-weight:700;
+}
+
+iframe{
+width:100%;
+height:550px;
+border:none;
+border-radius:35px;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px;
+text-align:center;
+background:black;
+margin-top:60px;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero,
+.contact,
+.menu-row{
+grid-template-columns:1fr;
+}
+
+.menu-row.reverse{
+direction:ltr;
+}
+
+.hero-text{
+text-align:center;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.hero-text h1{
+font-size:4.5rem;
+}
+
+.gallery{
+grid-template-columns:1fr;
+}
+
+.gallery img{
+height:280px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+GLORIA'S <span>SEAFOOD</span>
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<header class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>
+GLORIA'S <span>SEAFOOD</span>
+</h1>
+
+<p>
+Experience luxury seafood dining inspired by Mumbai coastal flavors with freshly prepared fish, prawns, crab, and premium seafood platters.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn primary-btn">
+VIEW MENU
+</a>
+
+<a href="#contact" class="btn secondary-btn">
+BOOK TABLE
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1544943910-4c1dc44aab44?auto=format&fit=crop&w=1400&q=80">
+
+</div>
+
+</header>
+
+<section id="menu">
+
+<div class="section-title">
+<h2>OUR <span>MENU</span></h2>
+</div>
+
+<div class="menu-layout">
+
+<!-- FISH -->
+
+<div class="menu-row">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1400&q=80">
+</div>
+
+<div class="menu-content">
+
+<h3>FISH SPECIALS</h3>
+
+<div class="menu-item">
+<div>
+<h4>Pomfret Fry</h4>
+<p>Traditional crispy pomfret fish fry.</p>
+</div>
+<span class="price">₹420</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Bombil Fry</h4>
+<p>Classic Bombay duck fry with spices.</p>
+</div>
+<span class="price">₹320</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Surmai Tawa Fry</h4>
+<p>Fresh king fish roasted on hot tawa.</p>
+</div>
+<span class="price">₹450</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Fish Curry Rice</h4>
+<p>Authentic coastal curry with rice.</p>
+</div>
+<span class="price">₹290</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Fish Thali</h4>
+<p>Complete seafood thali with fish delicacies.</p>
+</div>
+<span class="price">₹499</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- PRAWNS -->
+
+<div class="menu-row reverse">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=1400&q=80">
+</div>
+
+<div class="menu-content">
+
+<h3>PRAWNS SPECIALS</h3>
+
+<div class="menu-item">
+<div>
+<h4>Prawns Masala</h4>
+<p>Spicy prawns cooked in rich masala.</p>
+</div>
+<span class="price">₹520</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Prawns Curry</h4>
+<p>Authentic prawns curry with flavors.</p>
+</div>
+<span class="price">₹490</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Prawns Fry</h4>
+<p>Crispy golden fried prawns.</p>
+</div>
+<span class="price">₹460</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Butter Garlic Prawns</h4>
+<p>Garlic butter tossed prawns.</p>
+</div>
+<span class="price">₹580</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Prawns Biryani</h4>
+<p>Flavorful seafood biryani.</p>
+</div>
+<span class="price">₹540</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- CRAB -->
+
+<div class="menu-row">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1400&q=80">
+</div>
+
+<div class="menu-content">
+
+<h3>CRAB SPECIALS</h3>
+
+<div class="menu-item">
+<div>
+<h4>Crab Masala</h4>
+<p>Traditional spicy crab masala.</p>
+</div>
+<span class="price">₹690</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Butter Crab</h4>
+<p>Creamy butter garlic crab.</p>
+</div>
+<span class="price">₹720</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Crab Curry</h4>
+<p>Authentic seafood curry with crab.</p>
+</div>
+<span class="price">₹680</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Crab Sukka</h4>
+<p>Dry roasted crab with masala.</p>
+</div>
+<span class="price">₹740</span>
+</div>
+
+<div class="menu-item">
+<div>
+<h4>Seafood Platter</h4>
+<p>Premium platter with seafood variety.</p>
+</div>
+<span class="price">₹1299</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<div class="section-title">
+<h2>SEAFOOD <span>GALLERY</span></h2>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1544943910-4c1dc44aab44?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=80">
+
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80">
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="contact">
+
+<div class="contact-box">
+
+<h2>
+VISIT <span>US</span>
+</h2>
+
+<p>
+Shop No. 4, Alexandra Terrace Compound,<br>
+Sant Savata Mali Marg,<br>
+Byculla East, Mumbai,<br>
+Maharashtra 400027
+</p>
+
+<p>
+PHONE : 07700997861
+</p>
+
+<p>
+OPEN DAILY : 11 AM – 12 AM
+</p>
+
+<a href="tel:07700997861" class="call-btn">
+CALL NOW
+</a>
+
+</div>
+
+<iframe src="https://www.google.com/maps?q=Gloria's+Seafood+Byculla&output=embed"></iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Gloria's Seafood. All Rights Reserved.
+
+</footer>
+
+</body>
+
+</html>
